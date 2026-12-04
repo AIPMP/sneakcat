@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base href="/sneakcat/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="살금냥 - 경비견 몰래 생선을 물고 고양이 문으로 빠져나가는 턴제 잠입 퍼즐">
+  <meta name="theme-color" content="#FF7A59">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="살금냥">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>살금냥</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: linear-gradient(#E7DBFA, #F6DDEB 50%, #FFE1CC); overscroll-behavior: none; }
+    #sc-loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: sans-serif; transition: opacity .3s; }
+    #sc-loading .cat { width: 150px; height: auto; animation: sc-hop .9s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgba(90,58,42,.25)); }
+    #sc-loading .shadow { width: 90px; height: 14px; margin-top: 4px; border-radius: 50%; background: rgba(90,58,42,.18); animation: sc-shadow .9s ease-in-out infinite; }
+    #sc-loading b { margin-top: 18px; font-size: 40px; letter-spacing: 3px; color: #fff;
+      -webkit-text-stroke: 2px #4A3226; paint-order: stroke fill; text-shadow: 0 4px 0 #E85C3E; }
+    #sc-loading span { margin-top: 10px; color: #8F756A; font-size: 14px; font-weight: bold; letter-spacing: 3px; }
+    #sc-loading .dots i { display: inline-block; width: 9px; height: 9px; margin: 12px 4px 0; border-radius: 50%; background: #FF7A59; animation: sc-dot 1.2s infinite; }
+    #sc-loading .dots i:nth-child(2) { background: #8F7AD8; animation-delay: .2s; }
+    #sc-loading .dots i:nth-child(3) { background: #5CC6A4; animation-delay: .4s; }
+    @keyframes sc-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-22px); } }
+    @keyframes sc-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.7); opacity: .6; } }
+    @keyframes sc-dot { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="sc-loading"><img class="cat" src="loading_cat.png" alt=""><div class="shadow"></div><b>살금냥</b><span>생선 냄새 맡는 중…</span><div class="dots"><i></i><i></i><i></i></div></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('sc-loading');
+      if (el) { el.style.opacity = '0'; setTimeout(function () { el.remove(); }, 400); }
+    });
+  </script>
+  <!-- 접속 카운터 (통계: VisitStats). GitHub Pages 주소에서 열렸을 때만 센다. -->
+  <script>
+    (function () {
+      try {
+        if (!/\.github\.io$/.test(location.hostname)) return;
+        var APP = 'sneakcat';
+        var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        var isNew = false;
+        try {
+          var k = 'vc_day_' + APP;
+          if (localStorage.getItem(k) !== today) { localStorage.setItem(k, today); isNew = true; }
+        } catch (e) {}
+        var src = /; wv\)/.test(navigator.userAgent) ? 'apk' : 'web';
+        fetch('https://fderhgftwfsbaumlkxxe.supabase.co/rest/v1/rpc/track_visit', {
+          method: 'POST', keepalive: true,
+          headers: { 'apikey': 'sb_publishable_CegmHgYuVKWcXKoV54fiKg_ylq3F2xL', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_app: APP, p_src: src, p_new: isNew })
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
